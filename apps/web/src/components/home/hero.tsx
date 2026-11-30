@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight, ShieldCheck, Cog, FileText } from 'lucide-react';
-import { images } from '@/data/catalogue';
+import { images, products } from '@/data/catalogue';
 
 export function Hero() {
   return (
@@ -43,7 +43,7 @@ export function Hero() {
             Request a B2B Quote <ArrowRight size={16} />
           </Link>
           <Link to="/products" className="button button-outline-light">
-            Explore 79 Products <ArrowUpRight size={16} />
+            Explore {products.length} Products <ArrowUpRight size={16} />
           </Link>
         </div>
 

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
-import { categories } from '@/data/catalogue';
+import { categories, products } from '@/data/catalogue';
 
 export function Categories() {
   return (
@@ -15,7 +15,7 @@ export function Categories() {
             Explore 7 specialized manufacturing and sourcing categories from Aligarh, India — from high-security rim deadbolts to outdoor heavy-duty gate ironmongery.
           </p>
           <Link className="link-inline" to="/products">
-            View All 79 Products in Catalogue <ArrowUpRight size={15} />
+            View All {products.length} Products in Catalogue <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>
@@ -41,7 +41,7 @@ export function Categories() {
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
                 <span className="category-link-text">
-                  Explore Collection <ArrowUpRight size={14} />
+                  Explore Collection <span className="sr-only">of {c.name}</span> <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
               </div>
             </Link>

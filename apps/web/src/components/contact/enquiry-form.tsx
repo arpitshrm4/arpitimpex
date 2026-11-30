@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router';
 import { products, categories, images, companyInfo } from '@/data/catalogue';
 import { Phone, MessageCircle, Mail, MapPin, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
 
 export function EnquiryForm() {
+  const formRef = useRef<HTMLFormElement>(null);
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const initialProduct = params.get('product') || '';
@@ -67,6 +68,9 @@ export function EnquiryForm() {
   };
 
   const handleMailtoSubmit = () => {
+    if (formRef.current && !formRef.current.reportValidity()) {
+      return;
+    }
     const subject = encodeURIComponent(`B2B Quotation Request: ${formData.product} - ${formData.company || formData.name}`);
     const body = encodeURIComponent(`B2B QUOTATION REQUEST - ARPIT IMPEX
 =========================================
@@ -275,12 +279,14 @@ ${formData.details}`);
             </div>
           </div>
         ) : (
-          <form onSubmit={handleWhatsAppSubmit}>
+          <form ref={formRef} onSubmit={handleWhatsAppSubmit}>
             <div className="form-grid">
               <label>
-                Full Name *
+                <span>Full Name <span aria-hidden="true">*</span></span>
                 <input
                   required
+                  aria-required="true"
+                  autoComplete="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
@@ -288,9 +294,11 @@ ${formData.details}`);
                 />
               </label>
               <label>
-                Business / Company Name *
+                <span>Business / Company Name <span aria-hidden="true">*</span></span>
                 <input
                   required
+                  aria-required="true"
+                  autoComplete="organization"
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
@@ -298,9 +306,11 @@ ${formData.details}`);
                 />
               </label>
               <label>
-                Work Email *
+                <span>Work Email <span aria-hidden="true">*</span></span>
                 <input
                   required
+                  aria-required="true"
+                  autoComplete="email"
                   type="email"
                   name="email"
                   value={formData.email}
@@ -309,9 +319,11 @@ ${formData.details}`);
                 />
               </label>
               <label>
-                Country / Region *
+                <span>Country / Region <span aria-hidden="true">*</span></span>
                 <input
                   required
+                  aria-required="true"
+                  autoComplete="country-name"
                   name="country"
                   value={formData.country}
                   onChange={handleChange}
@@ -323,6 +335,7 @@ ${formData.details}`);
                 <input
                   name="phone"
                   type="tel"
+                  autoComplete="tel"
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+971 50 123 4567 / +91 98765 43210"

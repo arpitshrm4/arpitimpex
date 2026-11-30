@@ -1,10 +1,12 @@
 import type { Route } from './+types/home';
 import { seo } from '@/lib/seo';
-import { images, companyInfo, faqs } from '@/data/catalogue';
+import { images, companyInfo } from '@/data/catalogue';
 import { Hero } from '@/components/home/hero';
+import { TrustStrip } from '@/components/home/trust-strip';
 import { Categories } from '@/components/home/categories';
 import { WhyUs } from '@/components/home/why-us';
 import { Featured } from '@/components/home/featured';
+import { ExportFaqs, HOME_EXPORT_FAQS } from '@/components/home/export-faqs';
 import { EnquiryBanner } from '@/components/enquiry-banner';
 export const links: Route.LinksFunction = () => [
   {
@@ -39,6 +41,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
           '@type': 'Organization',
           name: 'Arpit Impex',
           url: 'https://arpitimpex.com',
+          logo: 'https://arpitimpex.com/images/logo.webp',
           telephone: companyInfo.phone,
           email: companyInfo.email,
           vatID: companyInfo.gstNumber,
@@ -62,8 +65,14 @@ export function meta({ matches, location }: Route.MetaArgs) {
         },
         {
           '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'Arpit Impex',
+          url: 'https://arpitimpex.com',
+        },
+        {
+          '@context': 'https://schema.org',
           '@type': 'FAQPage',
-          mainEntity: faqs.slice(0, 4).map(([q, a]) => ({
+          mainEntity: HOME_EXPORT_FAQS.map(([q, a]) => ({
             '@type': 'Question',
             name: q,
             acceptedAnswer: {
@@ -80,9 +89,11 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
+      <TrustStrip />
       <Categories />
       <Featured />
       <WhyUs />
+      <ExportFaqs />
       <EnquiryBanner />
     </main>
   );

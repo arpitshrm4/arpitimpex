@@ -53,7 +53,7 @@ export function ProductGrid({
                   </h3>
                   <div className="product-card-footer">
                     <span className="product-view-spec">
-                      View Specifications <ArrowUpRight size={13} />
+                      View Specifications <span className="sr-only">for {p.name}</span> <ArrowUpRight size={13} aria-hidden="true" />
                     </span>
                   </div>
                 </div>

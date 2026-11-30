@@ -1,7 +1,7 @@
 import type { Route } from './+types/about';
 import { Link } from 'react-router';
 import { seo, absoluteUrl, siteOriginFrom } from '@/lib/seo';
-import { images, companyInfo } from '@/data/catalogue';
+import { images, companyInfo, products } from '@/data/catalogue';
 import { FacilityShowcase } from '@/components/home/facility-showcase';
 import { EnquiryBanner } from '@/components/enquiry-banner';
 import {
@@ -117,7 +117,7 @@ export default function AboutPage() {
               Engineered for Global Importers &amp; Hardware Wholesalers
             </h2>
             <p style={{ lineHeight: '1.7', color: 'var(--body)', marginBottom: '16px' }}>
-              Aligarh is internationally recognized as India&apos;s lock and hardware capital. At Arpit Impex, we combine in-house stamping and fabrication with verified local specialized tooling partners to supply 79+ standardized architectural fittings, rim locks, mortise locksets, and gate ironmongery.
+              Aligarh is internationally recognized as India&apos;s lock and hardware capital. At Arpit Impex, we combine in-house stamping and fabrication with verified local specialized tooling partners to supply {products.length}+ standardized architectural fittings, rim locks, mortise locksets, and gate ironmongery.
             </p>
             <p style={{ lineHeight: '1.7', color: 'var(--body)', marginBottom: '24px' }}>
               We eliminate the friction common in cross-border hardware procurement by ensuring every order undergoes rigid pre-dispatch dimensional checks, salt spray corrosion evaluations, and container consolidation packaging according to international logistics requirements.

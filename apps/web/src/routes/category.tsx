@@ -147,7 +147,7 @@ export default function CategoryPage() {
             </p>
           </div>
           <Link to="/products" className="text-link">
-            Explore All 79 Hardware Models <ArrowRight size={14} />
+            Explore All {products.length} Hardware Models <ArrowRight size={14} />
           </Link>
         </div>
 
