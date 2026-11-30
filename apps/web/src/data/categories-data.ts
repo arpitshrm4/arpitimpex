@@ -141,14 +141,14 @@ export const CATEGORIES_DATA: Record<string, CategoryData> = {
     eyebrow: 'HEAVY-DUTY ARCHITECTURAL HINGES · ALIGARH',
     image: '/images/ironmongery/matte-black-t-hinge-product-photo.webp',
     intro:
-      'Arpit Impex is a premier manufacturer and bulk exporter of heavy-duty tee hinges, straight strap hinges, reversible gate hinges, cast iron ironmongery, and antique decorative strap assemblies from Aligarh, India. Engineered for exterior timber gates, agricultural barn doors, garden shed portals, and heavy wooden garage doors, our hinges are stamped from heavy-gauge structural carbon steel (up to 4.5mm leaf thickness). Available in strap lengths from 150mm (6") up to 350mm (14"), our hinges feature solid cold-riveted steel pivot pins, tight-tolerance knuckle joints, and countersunk screw placement. Finished in hot-dip galvanized (HDG) zinc or dual-coated UV-resistant exterior matte black powder coating, they deliver superior rust resistance and load distribution.',
+      'Arpit Impex is an established manufacturer and bulk exporter of heavy-duty tee hinges, straight strap hinges, reversible gate hinges, cast iron ironmongery, and antique decorative strap assemblies from Aligarh, India.\n\nEngineered for exterior timber gates, agricultural barn doors, garden shed portals, and heavy wooden garage doors, our hinges are stamped from heavy-gauge structural carbon steel with solid cold-riveted steel pivot pins, tight-tolerance knuckle joints, and countersunk screw placement.',
     buyerTypes: ['Timber Merchants & Fencing Suppliers', 'Agricultural Hardware Importers', 'Builders Merchants', 'Gate Fabricators'],
-    materials: ['Heavy-Gauge Carbon Steel', 'Hot-Dip Galvanized Mild Steel (BS EN ISO 1461)', 'Forged Steel Knuckle & Pin'],
+    materials: ['Heavy-Gauge Carbon Steel (up to 4.5mm)', 'Hot-Dip Galvanized Mild Steel', 'Forged Steel Knuckle & Pin'],
     finishes: ['Electrostatically Applied Matte Black Powder Coat', 'Hot-Dip Galvanized (HDG)', 'Black Epoxy Anti-Rust'],
     faqs: [
       [
         'What load capacities and door weights do your T-hinges support?',
-        'Depending on length and gauge, our 300mm–350mm heavy-duty hinges support timber gates and doors weighing up to 75kg per pair when properly spaced.',
+        'Load capacity depends on strap length (150mm to 350mm), steel gauge, timber thickness, and mounting screw specification. Our team confirms recommended hinge sizing for your gate weight during quotation.',
       ],
       [
         'Are matching heavy-duty wood screws included in export packaging?',

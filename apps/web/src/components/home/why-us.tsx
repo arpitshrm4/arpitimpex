@@ -64,9 +64,18 @@ export function WhyUs() {
           ))}
         </div>
 
-        <div style={{ marginTop: '36px' }}>
+        <div style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
           <Link to="/about" className="button button-dark">
             Our Manufacturing & Capabilities <ArrowRight size={16} />
+          </Link>
+          <Link to="/oem-private-label" className="link-inline">
+            OEM &amp; Private Label
+          </Link>
+          <Link to="/quality-inspection" className="link-inline">
+            5-Stage Quality Inspection
+          </Link>
+          <Link to="/blog" className="link-inline">
+            Sourcing Blog
           </Link>
         </div>
       </div>

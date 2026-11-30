@@ -108,7 +108,11 @@ export default function CategoryPage() {
         <h1 className="category-h1">{categoryData.h1}</h1>
 
         <div className="category-intro-box">
-          <p className="category-intro-text">{categoryData.intro}</p>
+          {categoryData.intro.split('\n\n').map((paragraph) => (
+            <p key={paragraph.slice(0, 24)} className="category-intro-text">
+              {paragraph}
+            </p>
+          ))}
 
           <div className="category-quick-specs">
             <div className="category-spec-pill">

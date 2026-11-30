@@ -105,7 +105,7 @@ export default function AboutPage() {
                 <strong style={{ fontSize: '20px', color: 'var(--navy)' }}>{companyInfo.contactPerson}</strong>
               </div>
               <div style={{ flex: 1, background: '#f8f9fa', padding: '16px', borderRadius: 0, border: '1px solid var(--border)' }}>
-                <span style={{ fontSize: '12px', color: 'var(--quiet)', display: 'block', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Verified GSTIN</span>
+                <span style={{ fontSize: '12px', color: 'var(--quiet)', display: 'block', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Registered GSTIN</span>
                 <strong style={{ fontSize: '14px', color: 'var(--navy)', wordBreak: 'break-all' }}>{companyInfo.gstNumber}</strong>
               </div>
             </div>
@@ -238,7 +238,7 @@ export default function AboutPage() {
               <div>
                 <span style={{ fontSize: '12px', color: 'var(--quiet)', display: 'block', textTransform: 'uppercase' }}>Goods &amp; Services Tax Number (GSTIN)</span>
                 <strong style={{ fontSize: '15px', color: 'var(--navy)' }}>{companyInfo.gstNumber}</strong>
-                <span style={{ marginLeft: '8px', fontSize: '11px', background: '#ecfdf5', color: '#059669', padding: '2px 8px', borderRadius: 0, fontWeight: 600 }}>Active &amp; Verified</span>
+                <span style={{ marginLeft: '8px', fontSize: '11px', background: '#ecfdf5', color: '#059669', padding: '2px 8px', borderRadius: 0, fontWeight: 600 }}>Registered</span>
               </div>
               <div>
                 <span style={{ fontSize: '12px', color: 'var(--quiet)', display: 'block', textTransform: 'uppercase' }}>Managing Executive</span>

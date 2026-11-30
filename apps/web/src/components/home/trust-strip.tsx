@@ -12,7 +12,7 @@ const TRUST_ITEMS = [
   {
     icon: Award,
     label: `GSTIN ${companyInfo.gstNumber}`,
-    detail: 'Verified Indian registered manufacturer & exporter',
+    detail: 'Indian registered manufacturer & exporter',
     to: '/about',
   },
   {

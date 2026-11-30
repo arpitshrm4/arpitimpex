@@ -394,6 +394,33 @@ ${formData.details}`);
                         </option>
                       ))}
                   </optgroup>
+                  <optgroup label="Heavy-Duty Hinges & Gate Hardware">
+                    {products
+                      .filter((p) => p.category === 'hinges')
+                      .map((p) => (
+                        <option key={p.slug} value={p.name}>
+                          {p.name} ({p.modelNumber})
+                        </option>
+                      ))}
+                  </optgroup>
+                  <optgroup label="Cast Iron Ironmongery, Padbolts & Gate Latches">
+                    {products
+                      .filter((p) => p.category === 'bolts-latches')
+                      .map((p) => (
+                        <option key={p.slug} value={p.name}>
+                          {p.name} ({p.modelNumber})
+                        </option>
+                      ))}
+                  </optgroup>
+                  <optgroup label="Structural Brackets, Clamps & Ancillary Hardware">
+                    {products
+                      .filter((p) => p.category === 'brackets-anchors')
+                      .map((p) => (
+                        <option key={p.slug} value={p.name}>
+                          {p.name} ({p.modelNumber})
+                        </option>
+                      ))}
+                  </optgroup>
                   <optgroup label="General Category Enquiries">
                     {categories.map((c) => (
                       <option key={c.id} value={`${c.name} (General Enquiry)`}>
