@@ -29,8 +29,8 @@ export type SeoInput = {
 	path?: string;
 	/** Social card image, absolute or root-relative. */
 	image?: string;
-	/** `article` for blog posts and news, `website` for everything else. */
-	type?: 'website' | 'article';
+	/** `article` for blog posts and news, `product` for product pages, `website` for everything else. */
+	type?: 'website' | 'article' | 'product';
 	/**
 	 * Keeps the page out of search results while still letting crawlers follow
 	 * its links. Not access control. Add `nofollow` as an extra descriptor when

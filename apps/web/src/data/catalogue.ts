@@ -123,7 +123,7 @@ export const products: ProductItem[] = [
     categoryName: 'Rim Door Lock',
     sourceStatus: 'Manufactured in-house',
     supplyArrangement: 'Manufactured in-house in Aligarh unit',
-    material: '5-bolt mild steel rim lock with 3 numbered SS keys',
+    material: 'Mild Steel Body & Solid Steel Bolts with Stainless Steel (SS) Keys',
     finish: 'Dual-tone Metallic Powder Coated with Polished Accents',
     mechanism: 'Multi-bolt (5-bolt) rim deadbolt mechanism with key-operated exterior and interior thumbturn/knob',
     keys: '3 Numbered SS Keys',

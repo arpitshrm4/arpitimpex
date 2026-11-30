@@ -27,7 +27,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
           '@type': 'Organization',
           name: 'Arpit Impex',
           url: 'https://arpitimpex.com',
-          logo: 'https://arpitimpex.com/images/logo.png',
+          logo: 'https://arpitimpex.com/images/logo.webp',
           email: 'exports@arpitimpex.com',
           telephone: '+91-8285687940',
           address: {

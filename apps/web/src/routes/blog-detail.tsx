@@ -79,7 +79,7 @@ export function meta({ loaderData, params, matches, location }: Route.MetaArgs) 
       publisher: {
         '@type': 'Organization',
         name: 'Arpit Impex',
-        logo: 'https://arpitimpex.com/images/logo.png',
+        logo: 'https://arpitimpex.com/images/logo.webp',
       },
       mainEntityOfPage: {
         '@type': 'WebPage',

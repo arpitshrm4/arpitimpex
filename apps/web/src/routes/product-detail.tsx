@@ -52,8 +52,18 @@ function getProductMetaDescription(product: ProductItem): string {
   const cleanDims = (product.dimensions || '').replace(/\s*\(confirm on enquiry\)/gi, '').trim();
   const cleanMat = product.material.replace(/\s*\(confirm on enquiry\)/gi, '').trim();
   const cleanFinish = product.finish.replace(/\s*\(confirm on enquiry\)/gi, '').trim();
-  const text = `${cleanMat}, ${cleanFinish}${cleanDims ? `, ${cleanDims}` : ''}. Bulk supply and OEM from Aligarh, India. Request specs and pricing.`;
-  return text.length <= 160 ? text : text.slice(0, 157) + '...';
+  const cta = 'Bulk B2B export from Aligarh, India. Request specs and pricing.';
+
+  const full = `${cleanMat}, ${cleanFinish}${cleanDims ? `, ${cleanDims}` : ''}. ${cta}`;
+  if (full.length <= 160) return full;
+
+  const withoutDims = `${cleanMat}, ${cleanFinish}. ${cta}`;
+  if (withoutDims.length <= 160) return withoutDims;
+
+  const matOnly = `${product.name} (${product.modelNumber}) in ${cleanMat}. ${cta}`;
+  if (matOnly.length <= 160) return matOnly;
+
+  return `${product.name} (${product.modelNumber}) by Arpit Impex. ${cta}`.slice(0, 160);
 }
 
 export function loader({ params }: Route.LoaderArgs) {
@@ -81,6 +91,7 @@ export function meta({ loaderData, params, matches, location }: Route.MetaArgs) 
       title: getProductMetaTitle(product),
       description: getProductMetaDescription(product),
       image: product.image,
+      type: 'product',
       jsonLd: [
         {
           '@context': 'https://schema.org',
@@ -257,11 +268,13 @@ export default function ProductDetailPage() {
             {/* Sourcing Clarification Card */}
             <div className="pdp-source-card">
               <div className="source-card-header">
-                <CheckCircle size={20} className="source-icon partner" />
-                <strong>Supply Availability</strong>
+                <CheckCircle size={20} className={`source-icon ${isInHouse ? 'inhouse' : 'partner'}`} />
+                <strong>{isInHouse ? 'Manufactured In-House (Aligarh Unit)' : 'Aligarh Partner Supply Network'}</strong>
               </div>
               <p className="source-card-body">
-                <strong>Available on B2B Enquiry:</strong> Available for commercial supply. Exact manufacturing, finish specifications, and sourcing details are confirmed upon enquiry.
+                {isInHouse
+                  ? 'Produced on our Aligarh power presses and assembly lines with pre-dispatch QC. Custom finishes, dimensions, and OEM packaging are confirmed upon enquiry.'
+                  : 'Supplied via our audited Aligarh partner network with pre-dispatch QC. Custom finishes, dimensions, and OEM packaging are confirmed upon enquiry.'}
               </p>
             </div>
 
