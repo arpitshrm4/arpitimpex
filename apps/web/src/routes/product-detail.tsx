@@ -2,6 +2,7 @@ import { Link, useLoaderData } from 'react-router';
 import type { Route } from './+types/product-detail';
 import { products, categories, companyInfo, images, type ProductItem } from '@/data/catalogue';
 import { seo, absoluteUrl, siteOriginFrom } from '@/lib/seo';
+import { trackConversion } from '@/lib/analytics';
 import { ArrowUpRight, MessageCircle, CheckCircle, ShieldCheck, HelpCircle, Package, ArrowLeft, ChevronRight } from 'lucide-react';
 import { EnquiryBanner } from '@/components/enquiry-banner';
 import { ProductGrid } from '@/components/product-grid';
@@ -304,6 +305,7 @@ export default function ProductDetailPage() {
               <Link
                 className="button pdp-btn-quote"
                 to={`/contact?product=${encodeURIComponent(product.name)}`}
+                onClick={() => trackConversion('quote_request_click', { product: product.modelNumber, source: 'pdp' })}
               >
                 Request Quote for This Model <ArrowUpRight size={18} />
               </Link>
@@ -312,6 +314,7 @@ export default function ProductDetailPage() {
                 href={`https://wa.me/918285687940?text=${waText}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackConversion('whatsapp_click', { product: product.modelNumber, source: 'pdp' })}
               >
                 <MessageCircle size={18} /> Enquire on WhatsApp
               </a>

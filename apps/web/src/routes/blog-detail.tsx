@@ -147,7 +147,7 @@ export default function BlogDetailPage() {
               <UserCheck size={15} /> By {post.author}
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Calendar size={15} /> {post.publishedDate}
+              <Calendar size={15} /> Published &amp; Updated: {post.publishedDate}
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Clock size={15} /> {post.readTime}

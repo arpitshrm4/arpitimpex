@@ -29,6 +29,7 @@ export function SiteFooter() {
           <Link to="/oem-private-label">OEM & Custom Tooling</Link>
           <Link to="/quality-inspection">Quality & Inspection</Link>
           <Link to="/process">Export Process</Link>
+          <Link to="/faq">Export FAQs</Link>
           <Link to="/about">About Us</Link>
           <Link to="/contact">Request a B2B Quote</Link>
         </div>

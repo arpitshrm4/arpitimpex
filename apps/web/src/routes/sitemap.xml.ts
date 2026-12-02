@@ -20,6 +20,7 @@ const STATIC_PATHS = [
 	'/brochure',
 	'/about',
 	'/process',
+	'/faq',
 	'/contact',
 	'/return-policy',
 	'/privacy',

@@ -17,9 +17,14 @@ export function ExportFaqs() {
           <p className="section-heading-desc">
             Key commercial terms covering in-house vs. partner supply, MOQs, samples, private-label packaging, and export dispatch.
           </p>
-          <Link className="link-inline" to="/guides">
-            Read Full Sourcing Guides <ArrowRight size={15} />
-          </Link>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'center' }}>
+            <Link className="link-inline" to="/faq">
+              View All Export FAQs <ArrowRight size={15} />
+            </Link>
+            <Link className="link-inline" to="/guides">
+              Read Full Sourcing Guides <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
       </div>
 

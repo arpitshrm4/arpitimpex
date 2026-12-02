@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router';
 import { products, categories, images, companyInfo } from '@/data/catalogue';
+import { trackConversion } from '@/lib/analytics';
 import { Phone, MessageCircle, Mail, MapPin, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
 
 export function EnquiryForm() {
@@ -56,6 +57,7 @@ export function EnquiryForm() {
 *Additional Notes:* ${formData.details || 'Please provide quotation, MOQ terms, and availability.'}`;
 
     const url = `https://wa.me/918285687940?text=${encodeURIComponent(text)}`;
+    trackConversion('enquiry_submit', { method: 'whatsapp', product: formData.product, country: formData.country || 'unknown' });
     window.open(url, '_blank');
     setSubmitted(true);
     const orderId = `AI-${Date.now()}`;
@@ -89,6 +91,7 @@ Destination Port or City: ${formData.destinationPort}
 Enquiry Notes & Specifications:
 ${formData.details}`);
 
+    trackConversion('enquiry_submit', { method: 'email', product: formData.product, country: formData.country || 'unknown' });
     window.location.href = `mailto:${companyInfo.email}?subject=${subject}&body=${body}`;
     const orderId = `AI-${Date.now()}`;
     const searchParams = new URLSearchParams({
