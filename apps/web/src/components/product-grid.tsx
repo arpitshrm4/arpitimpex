@@ -25,9 +25,6 @@ export function ProductGrid({
         <div className="product-grid">
           {visible.map((p, index) => {
             const isFirst = firstCover && index === 0;
-            const isInHouse =
-              p.sourceStatus === 'Manufactured in-house' ||
-              ['hinges', 'bolts-latches', 'brackets-anchors', 'door-locks'].includes(p.category);
 
             return (
               <Link
@@ -55,9 +52,6 @@ export function ProductGrid({
                     {p.name}
                   </h3>
                   <div className="product-card-footer">
-                    <span className={`product-source-pill ${isInHouse ? 'inhouse' : 'partner'}`}>
-                      {isInHouse ? 'Manufactured in-house' : 'Aligarh supply network'}
-                    </span>
                     <span className="product-view-spec">
                       View Specifications <span className="sr-only">for {p.name}</span> <ArrowUpRight size={13} aria-hidden="true" />
                     </span>
