@@ -65,7 +65,7 @@ export default function OemPrivateLabelPage() {
             <div style={{ background: 'var(--paper-soft)', border: '1px solid var(--border)', padding: '12px', borderRadius: 0, width: 'fit-content', marginBottom: '16px' }}>
               <Wrench size={24} color="var(--bronze)" />
             </div>
-            <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Custom Tooling &amp; Dies</h3>
+            <h2 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Custom Tooling &amp; Dies</h2>
             <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'var(--body)' }}>
               In-house tooling department fabricating progressive blanking dies, forming tools, and stamping fixtures for customized lock casings, brackets, and hinges.
             </p>
@@ -75,7 +75,7 @@ export default function OemPrivateLabelPage() {
             <div style={{ background: 'var(--paper-soft)', border: '1px solid var(--border)', padding: '12px', borderRadius: 0, width: 'fit-content', marginBottom: '16px' }}>
               <Sparkles size={24} color="var(--bronze)" />
             </div>
-            <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Laser Branding &amp; Marking</h3>
+            <h2 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Laser Branding &amp; Marking</h2>
             <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'var(--body)' }}>
               High-precision fiber laser etching for customer logos, part numbers, batch traceability codes, and brand rosettes on brass, steel, and zinc surfaces.
             </p>
@@ -85,7 +85,7 @@ export default function OemPrivateLabelPage() {
             <div style={{ background: 'var(--paper-soft)', border: '1px solid var(--border)', padding: '12px', borderRadius: 0, width: 'fit-content', marginBottom: '16px' }}>
               <Layers size={24} color="var(--bronze)" />
             </div>
-            <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Bespoke Surface Finishes</h3>
+            <h2 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Bespoke Surface Finishes</h2>
             <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'var(--body)' }}>
               Tailored electroplating and powder-coat finishes: PVD brushed gold, antique satin brass, matte black epoxy, dual-tone metallic, and chrome plating.
             </p>
@@ -95,7 +95,7 @@ export default function OemPrivateLabelPage() {
             <div style={{ background: 'var(--paper-soft)', border: '1px solid var(--border)', padding: '12px', borderRadius: 0, width: 'fit-content', marginBottom: '16px' }}>
               <Package size={24} color="var(--bronze)" />
             </div>
-            <h3 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Custom Box &amp; Retail Packaging</h3>
+            <h2 style={{ fontSize: '18px', color: 'var(--navy)', marginBottom: '10px' }}>Custom Box &amp; Retail Packaging</h2>
             <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'var(--body)' }}>
               Retail-ready 4-color printed cartons, hanging blister clamshell packs, barcode labelling (EAN-13, UPC), and master export cartons with nylon strapping.
             </p>

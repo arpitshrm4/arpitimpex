@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { faqs } from '@/data/catalogue';
+import { FaqAccordion } from '@/components/faq-accordion';
 
 // Render the core export-intent FAQs (matching FAQPage JSON-LD on HomePage)
 export const HOME_EXPORT_FAQS = faqs.slice(0, 6);
@@ -28,17 +29,7 @@ export function ExportFaqs() {
         </div>
       </div>
 
-      <div className="home-faq-grid">
-        {HOME_EXPORT_FAQS.map(([question, answer], idx) => (
-          <details key={question} className="home-faq-item" open={idx === 0}>
-            <summary className="home-faq-question">
-              <span>{question}</span>
-              <span className="home-faq-toggle" aria-hidden="true">+</span>
-            </summary>
-            <p className="home-faq-answer">{answer}</p>
-          </details>
-        ))}
-      </div>
+      <FaqAccordion items={HOME_EXPORT_FAQS} defaultOpenCount={1} />
     </section>
   );
 }

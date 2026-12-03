@@ -137,7 +137,7 @@ export default function GuideDetailPage() {
             AS
           </div>
           <div>
-            <h4 style={{ margin: 0, fontSize: '16px', color: 'var(--navy)' }}>Written by Arpit Sharma</h4>
+            <h2 style={{ margin: 0, fontSize: '16px', color: 'var(--navy)' }}>Written by Arpit Sharma</h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--quiet)', lineHeight: '1.5' }}>
               Founder &amp; Export Director at Arpit Impex. Specialized in architectural hardware stamping, lock assembly engineering, and cross-border container logistics from Aligarh, India.
             </p>
@@ -147,14 +147,14 @@ export default function GuideDetailPage() {
         {/* Related Products from this Category */}
         {sampleProducts.length > 0 && (
           <div style={{ marginTop: '48px', paddingTop: '32px', borderTop: '1px solid var(--border)' }}>
-            <h3 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '16px' }}>
+            <h2 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '16px' }}>
               Related Hardware from Our Export Catalogue
-            </h3>
+            </h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px' }}>
               {sampleProducts.map((p) => (
                 <div key={p.slug} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: 0, padding: '16px', textAlign: 'center' }}>
                   <img src={p.image} alt={p.name} width="160" height="160" style={{ objectFit: 'contain', margin: '0 auto 10px auto', display: 'block' }} loading="lazy" />
-                  <h4 style={{ fontSize: '14px', margin: '0 0 6px 0', color: 'var(--navy)' }}>{p.name}</h4>
+                  <h3 style={{ fontSize: '14px', margin: '0 0 6px 0', color: 'var(--navy)' }}>{p.name}</h3>
                   <span style={{ fontSize: '11px', color: 'var(--quiet)', display: 'block', marginBottom: '10px' }}>SKU: {p.modelNumber}</span>
                   <Link to={`/products/${p.slug}`} className="text-link" style={{ fontSize: '12px', fontWeight: 600 }}>
                     Specs &amp; Quote →

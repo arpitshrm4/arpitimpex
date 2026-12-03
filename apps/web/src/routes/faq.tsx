@@ -4,6 +4,7 @@ import { ArrowRight, ChevronRight, MessageCircle } from 'lucide-react';
 import { faqs, companyInfo, images } from '@/data/catalogue';
 import { seo, absoluteUrl, siteOriginFrom } from '@/lib/seo';
 import { EnquiryBanner } from '@/components/enquiry-banner';
+import { FaqAccordion } from '@/components/faq-accordion';
 
 const EXTRA_EXPORT_FAQS: [string, string][] = [
   [
@@ -81,16 +82,8 @@ export default function ExportFaqPage() {
           Direct answers for importers, builders merchants, and distributors sourcing door locks, mortise lock bodies, cylinders, handles, and gate ironmongery from {companyInfo.city}, India.
         </p>
 
-        <div className="home-faq-grid" style={{ marginTop: '32px' }}>
-          {ALL_EXPORT_FAQS.map(([question, answer], idx) => (
-            <details key={question} className="home-faq-item" open={idx < 2}>
-              <summary className="home-faq-question">
-                <span>{question}</span>
-                <span className="home-faq-toggle" aria-hidden="true">+</span>
-              </summary>
-              <p className="home-faq-answer">{answer}</p>
-            </details>
-          ))}
+        <div style={{ marginTop: '32px' }}>
+          <FaqAccordion items={ALL_EXPORT_FAQS} defaultOpenCount={2} />
         </div>
 
         <div style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>

@@ -263,7 +263,7 @@ export default function BlogDetailPage() {
             AS
           </div>
           <div>
-            <h4 style={{ margin: 0, fontSize: '16px', color: 'var(--navy)' }}>Written by Arpit Sharma</h4>
+            <h2 style={{ margin: 0, fontSize: '16px', color: 'var(--navy)' }}>Written by Arpit Sharma</h2>
             <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--quiet)', lineHeight: '1.5' }}>
               Founder &amp; Export Director at Arpit Impex. Dedicated to providing transparent hardware manufacturing, precision lever tooling, and container export logistics from Aligarh, India.
             </p>
@@ -273,9 +273,9 @@ export default function BlogDetailPage() {
         {/* Related Posts */}
         {relatedPosts.length > 0 && (
           <div style={{ marginTop: '48px', paddingTop: '32px', borderTop: '1px solid var(--border)' }}>
-            <h3 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '16px' }}>
+            <h2 style={{ fontSize: '20px', color: 'var(--navy)', marginBottom: '16px' }}>
               More from the Arpit Impex Blog
-            </h3>
+            </h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
               {relatedPosts.map((r) => (
                 <Link
@@ -298,9 +298,9 @@ export default function BlogDetailPage() {
                 >
                   <div>
                     <span style={{ fontSize: '11px', color: 'var(--bronze)', fontWeight: 700, textTransform: 'uppercase' }}>{r.category}</span>
-                    <h4 style={{ fontSize: '16px', margin: '8px 0 8px 0', color: 'var(--navy)' }}>
+                    <h3 style={{ fontSize: '16px', margin: '8px 0 8px 0', color: 'var(--navy)' }}>
                       {r.title}
-                    </h4>
+                    </h3>
                     <p style={{ fontSize: '13px', color: 'var(--quiet)', lineHeight: '1.5' }}>{r.summary.slice(0, 100)}...</p>
                   </div>
                   <span className="text-link" style={{ fontSize: '13px', fontWeight: 600, marginTop: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>

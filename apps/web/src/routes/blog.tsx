@@ -111,7 +111,7 @@ export default function BlogIndexPage() {
       <section className="section blog-posts-section" style={{ paddingTop: 0 }}>
         {filteredPosts.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '60px 20px', background: '#f8f9fa', borderRadius: 0 }}>
-            <h3>No articles published in this category yet.</h3>
+            <h2>No articles published in this category yet.</h2>
             <p style={{ color: 'var(--body)' }}>Check back soon as we publish 2 new technical guides each month.</p>
             <button
               type="button"

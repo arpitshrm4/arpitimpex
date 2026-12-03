@@ -27,6 +27,26 @@ export function EnquiryForm() {
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const validateRequiredFields = (): boolean => {
+    const missing: string[] = [];
+    if (!formData.name.trim()) missing.push('Full Name');
+    if (!formData.company.trim()) missing.push('Business / Company Name');
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      missing.push('a valid Work Email');
+    }
+    if (!formData.country.trim()) missing.push('Country / Region');
+    if (!formData.consent) missing.push('Privacy Policy consent');
+
+    if (missing.length > 0) {
+      setFormError(`Please complete the required fields: ${missing.join(', ')}.`);
+      formRef.current?.reportValidity();
+      return false;
+    }
+    setFormError(null);
+    return true;
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -42,6 +62,7 @@ export function EnquiryForm() {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateRequiredFields()) return;
     const text = `*New B2B Quotation Request - Arpit Impex*
 ----------------------------------------
 *Name:* ${formData.name || 'Not provided'}
@@ -70,7 +91,7 @@ export function EnquiryForm() {
   };
 
   const handleMailtoSubmit = () => {
-    if (formRef.current && !formRef.current.reportValidity()) {
+    if (!validateRequiredFields()) {
       return;
     }
     const subject = encodeURIComponent(`B2B Quotation Request: ${formData.product} - ${formData.company || formData.name}`);
@@ -282,7 +303,12 @@ ${formData.details}`);
             </div>
           </div>
         ) : (
-          <form ref={formRef} onSubmit={handleWhatsAppSubmit}>
+          <form ref={formRef} onSubmit={handleWhatsAppSubmit} noValidate>
+            {formError && (
+              <div className="form-error-alert" role="alert" aria-live="polite">
+                {formError}
+              </div>
+            )}
             <div className="form-grid">
               <label>
                 <span>Full Name <span aria-hidden="true">*</span></span>

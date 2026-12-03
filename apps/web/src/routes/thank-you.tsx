@@ -148,7 +148,7 @@ window.renderOptIn = function() {
         </p>
 
         <div style={{ background: 'var(--paper-soft)', borderRadius: 0, padding: '20px', textAlign: 'left', marginBottom: '32px', border: '1px solid var(--border)' }}>
-          <h3 style={{ fontSize: '15px', color: 'var(--navy)', marginBottom: '8px', fontWeight: 600 }}>What Happens Next?</h3>
+          <h2 style={{ fontSize: '15px', color: 'var(--navy)', marginBottom: '8px', fontWeight: 600 }}>What Happens Next?</h2>
           <ul style={{ margin: 0, paddingLeft: '20px', fontSize: '14px', lineHeight: '1.7', color: 'var(--body)' }}>
             <li><strong>Drawing &amp; Spec Check:</strong> We cross-check dimensions and material suitability.</li>
             <li><strong>Official B2B Quote:</strong> We generate confirmed unit pricing, volume MOQ, and lead times within 12–24 business hours.</li>

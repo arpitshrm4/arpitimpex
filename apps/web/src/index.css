@@ -19,7 +19,7 @@
     --text: #2c2723;
     --navy: #171310;
     --blue: #765137;
-    --gold: #b88e54;
+    --gold: #855c22;
     --header-height: 76px;
     --radius: 0px;
     
@@ -4635,4 +4635,32 @@ textarea,
 .product-source-pill.partner {
   color: var(--quiet);
   background: var(--paper);
+}
+
+/* Accessible FAQ Accordion Button & Form Error Alert */
+.home-faq-button {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.home-faq-item.is-open {
+  border-color: var(--bronze);
+}
+
+.home-faq-item.is-open .home-faq-toggle {
+  transform: rotate(45deg);
+}
+
+.form-error-alert {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-left: 4px solid #b91c1c;
+  color: #991b1b;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 16px;
 }

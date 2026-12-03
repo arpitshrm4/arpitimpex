@@ -272,7 +272,7 @@ export default function ProductDetailPage() {
 
             {/* Practical B2B Commercial Reassurances */}
             <div className="pdp-terms-card">
-              <h3 className="terms-card-title">Commercial & Order Terms</h3>
+              <h2 className="terms-card-title">Commercial & Order Terms</h2>
               <ul className="terms-list">
                 <li>
                   <strong>Minimum Order Quantity (MOQ):</strong> Order-specific; confirmed on enquiry based on product model, finish, and packaging requirements.
