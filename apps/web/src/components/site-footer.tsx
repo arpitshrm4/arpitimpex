@@ -26,7 +26,8 @@ export function SiteFooter() {
         <div>
           <h3>Explore</h3>
           <Link to="/products">All Products</Link>
-          <Link to="/blog">Blog & Sourcing Guides</Link>
+          <Link to="/blog">Blog &amp; Sourcing Guides</Link>
+          <Link to="/guides">Technical Reference Guides</Link>
           <Link to="/oem-private-label">OEM & Custom Tooling</Link>
           <Link to="/quality-inspection">Quality & Inspection</Link>
           <Link to="/process">Export Process</Link>
