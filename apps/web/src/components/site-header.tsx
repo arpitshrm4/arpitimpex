@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { trackConversion } from '@/lib/analytics';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -56,7 +57,11 @@ export function SiteHeader() {
       </nav>
 
       <div className="header-actions">
-        <Link className="header-cta" to="/contact">
+        <Link
+          className="header-cta"
+          to="/contact"
+          onClick={() => trackConversion('quote_request_click', { source: 'header' })}
+        >
           Request Quote <ArrowUpRight size={15} />
         </Link>
         <button

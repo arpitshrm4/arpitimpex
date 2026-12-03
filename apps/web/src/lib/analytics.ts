@@ -5,7 +5,7 @@ declare global {
 }
 
 export function trackConversion(
-  eventName: 'quote_request_click' | 'whatsapp_click' | 'enquiry_submit',
+  eventName: 'quote_request_click' | 'whatsapp_click' | 'email_click' | 'phone_click' | 'enquiry_submit',
   params?: Record<string, string | number | undefined>
 ) {
   if (typeof window === 'undefined') return;

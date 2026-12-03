@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight, ShieldCheck, Cog, FileText } from 'lucide-react';
 import { images, products } from '@/data/catalogue';
+import { trackConversion } from '@/lib/analytics';
 
 export function Hero() {
   return (
@@ -39,7 +40,11 @@ export function Hero() {
         </p>
 
         <div className="actions">
-          <Link to="/contact" className="button button-light">
+          <Link
+            to="/contact"
+            className="button button-light"
+            onClick={() => trackConversion('quote_request_click', { source: 'hero' })}
+          >
             Request a B2B Quote <ArrowRight size={16} />
           </Link>
           <Link to="/products" className="button button-outline-light">

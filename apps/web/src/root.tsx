@@ -11,6 +11,7 @@ import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { MobileStickyBar } from '@/components/mobile-sticky-bar';
 import { NotFoundView } from '@/components/not-found-view';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
@@ -140,7 +141,7 @@ if ('requestIdleCallback' in window) {
 }
 
 export default function App() {
-	return <><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><div id="main-content"><Outlet /></div><SiteFooter /></>;
+	return <><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><div id="main-content"><Outlet /></div><SiteFooter /><MobileStickyBar /></>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

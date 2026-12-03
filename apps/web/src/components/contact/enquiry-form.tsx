@@ -173,11 +173,21 @@ ${formData.details}`);
           </div>
           <div className="contact-detail-item">
             <Phone size={18} className="contact-icon" />
-            <a href={`tel:${companyInfo.phone}`}>{companyInfo.phone}</a>
+            <a
+              href={`tel:${companyInfo.phone}`}
+              onClick={() => trackConversion('phone_click', { source: 'contact_card' })}
+            >
+              {companyInfo.phone}
+            </a>
           </div>
           <div className="contact-detail-item">
             <Mail size={18} className="contact-icon" />
-            <a href={`mailto:${companyInfo.email}`}>{companyInfo.email}</a>
+            <a
+              href={`mailto:${companyInfo.email}`}
+              onClick={() => trackConversion('email_click', { source: 'contact_card' })}
+            >
+              {companyInfo.email}
+            </a>
           </div>
           <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.08)', fontSize: '12px', color: 'var(--text-muted)' }}>
             <span style={{ display: 'inline-block', marginRight: '14px' }}>
@@ -194,10 +204,15 @@ ${formData.details}`);
               className="quick-btn-whatsapp"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackConversion('whatsapp_click', { source: 'contact_quick_actions' })}
             >
               <MessageCircle size={16} /> Chat on WhatsApp
             </a>
-            <a href={`tel:${companyInfo.phone}`} className="quick-btn-call">
+            <a
+              href={`tel:${companyInfo.phone}`}
+              className="quick-btn-call"
+              onClick={() => trackConversion('phone_click', { source: 'contact_quick_actions' })}
+            >
               <Phone size={16} /> Call Sales Desk
             </a>
           </div>

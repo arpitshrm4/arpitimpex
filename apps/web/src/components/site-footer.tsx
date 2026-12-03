@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { Phone, Mail, ArrowRight } from 'lucide-react';
 import { categories, companyInfo } from '@/data/catalogue';
+import { trackConversion } from '@/lib/analytics';
 
 export function SiteFooter() {
   return (
@@ -65,13 +66,21 @@ export function SiteFooter() {
             </div>
             <div className="footer-contact-item">
               <Phone size={14} style={{ color: 'var(--bronze)', flexShrink: 0 }} />
-              <a href={`tel:${companyInfo.phone}`} className="footer-contact-link">
+              <a
+                href={`tel:${companyInfo.phone}`}
+                className="footer-contact-link"
+                onClick={() => trackConversion('phone_click', { source: 'footer' })}
+              >
                 {companyInfo.phone}
               </a>
             </div>
             <div className="footer-contact-item">
               <Mail size={14} style={{ color: 'var(--bronze)', flexShrink: 0 }} />
-              <a href={`mailto:${companyInfo.email}`} className="footer-contact-link">
+              <a
+                href={`mailto:${companyInfo.email}`}
+                className="footer-contact-link"
+                onClick={() => trackConversion('email_click', { source: 'footer' })}
+              >
                 {companyInfo.email}
               </a>
             </div>
@@ -102,12 +111,17 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer-qr-link"
+                onClick={() => trackConversion('whatsapp_click', { source: 'footer' })}
               >
                 Chat: +91 8285687940 ↗
               </a>
             </div>
           </div>
-          <Link to="/contact" className="footer-enquiry-btn">
+          <Link
+            to="/contact"
+            className="footer-enquiry-btn"
+            onClick={() => trackConversion('quote_request_click', { source: 'footer' })}
+          >
             Send Direct Enquiry <ArrowRight size={14} />
           </Link>
         </div>
