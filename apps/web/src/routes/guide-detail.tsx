@@ -111,7 +111,7 @@ export default function GuideDetailPage() {
               <UserCheck size={15} /> By {guide.author}
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Calendar size={15} /> {guide.publishedDate}
+              <Calendar size={15} /> Last Updated: {guide.publishedDate}
             </span>
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Clock size={15} /> {guide.readTime}

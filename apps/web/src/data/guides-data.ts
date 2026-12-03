@@ -61,6 +61,41 @@ export const GUIDES_DATA: GuidePost[] = [
         <li>Heat-treated (ISPM 15 compliant) fumigated wooden pallets with shrink-wrap sealing for LCL shipments.</li>
       </ul>
 
+      <h2>Direct Factory vs. Trading Agent Comparison</h2>
+      <div class="blog-table-wrap">
+        <table class="blog-comparison-table">
+          <thead>
+            <tr>
+              <th>Procurement Factor</th>
+              <th>Direct Aligarh Manufacturer (Arpit Impex)</th>
+              <th>Export Trading Agent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>In-House vs. Partner Clarity</td>
+              <td>Explicitly confirmed per model</td>
+              <td>Often undisclosed</td>
+            </tr>
+            <tr>
+              <td>Custom Tooling &amp; OEM</td>
+              <td>Direct die &amp; finish coordination</td>
+              <td>Relayed through third parties</td>
+            </tr>
+            <tr>
+              <td>Pre-Dispatch Inspection</td>
+              <td>5-stage workshop &amp; carton QC</td>
+              <td>Limited to finished box count</td>
+            </tr>
+            <tr>
+              <td>Incoterms Offered</td>
+              <td>EXW Aligarh, FOB Indian Port, CIF</td>
+              <td>Usually FOB only</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>Conclusion: Building a Reliable Supply Line</h2>
       <p>Working directly with an established Aligarh manufacturer like Arpit Impex gives overseas buyers direct factory oversight, documented 5-stage quality audits, and clear distinction between in-house fabricated items and partner-sourced lines.</p>
     `,
@@ -164,6 +199,41 @@ export const GUIDES_DATA: GuidePost[] = [
       <h2>BSK Cylinders (Round Threaded Body)</h2>
       <p>BSK cylinders utilize a circular threaded cylindrical body, frequently used in traditional rim deadbolts, shutter locks, and specialized industrial hardware assemblies. Unlike Euro cylinders which operate via an eccentric rotating central cam, BSK cylinders often operate via a flat trailing drive tailpiece or rotating pinion.</p>
 
+      <h2>Euro Profile vs. BSK Mortise Cylinder Comparison</h2>
+      <div class="blog-table-wrap">
+        <table class="blog-comparison-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Euro Profile Cylinder</th>
+              <th>BSK Mortise Cylinder</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Profile Shape</td>
+              <td>Standard DIN pear-shaped cross-section</td>
+              <td>Threaded cylindrical barrel</td>
+            </tr>
+            <tr>
+              <td>Common Lengths</td>
+              <td>60mm, 70mm, 80mm (symmetrical &amp; offset)</td>
+              <td>Standard 28mm–32mm screw-in body</td>
+            </tr>
+            <tr>
+              <td>Typical Door Type</td>
+              <td>Timber, uPVC, and aluminium mortise doors</td>
+              <td>Commercial narrow-stile aluminium doors</td>
+            </tr>
+            <tr>
+              <td>Key Options</td>
+              <td>3 numbered SS keys or dimple computer keys</td>
+              <td>Standard brass or SS keyed profiles</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>Keyway & Pin Tumbler Security Features</h2>
       <p>When ordering profile cylinders in volume from Aligarh, buyers can specify pin configurations based on their market price and security tier:</p>
       <ul>
@@ -206,6 +276,41 @@ export const GUIDES_DATA: GuidePost[] = [
         <li><strong>Wide Timber Framing:</strong> Requires wide mounting surfaces on both the gate and the adjoining wall or post.</li>
         <li><strong>Ultra Heavy Gate Panels:</strong> Distributes dynamic load over a broader horizontal span on both sides, minimizing screw tear-out on heavy agricultural timber.</li>
       </ul>
+
+      <h2>Tee Hinge vs. Strap Hinge Comparison</h2>
+      <div class="blog-table-wrap">
+        <table class="blog-comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Heavy-Duty Tee Hinge</th>
+              <th>Straight / Cranked Strap Hinge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mounting Leaf</td>
+              <td>Vertical T-head plate for narrow posts</td>
+              <td>Full horizontal strap across gate &amp; post</td>
+            </tr>
+            <tr>
+              <td>Common Sizes</td>
+              <td>150mm (6&quot;) to 350mm (14&quot;)</td>
+              <td>200mm (8&quot;) to 350mm (14&quot;)</td>
+            </tr>
+            <tr>
+              <td>Best Application</td>
+              <td>Garden gates, shed doors, light timber portals</td>
+              <td>Heavy driveway gates &amp; agricultural barn doors</td>
+            </tr>
+            <tr>
+              <td>Finish Options</td>
+              <td>Hot-Dip Galvanized, Matte Black Powder Coat</td>
+              <td>Hot-Dip Galvanized, Matte Black, Self-Colour</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Surface Treatment & Corrosion Resistance for Exterior Ironmongery</h2>
       <p>Exterior hardware must withstand rainfall, UV radiation, and seasonal humidity changes. At Arpit Impex, our ironmongery line provides three export-grade finishing options:</p>
@@ -256,6 +361,40 @@ export const GUIDES_DATA: GuidePost[] = [
         <li>First-time importers or distributors who prefer an all-inclusive landed quote without the complexity of coordinating international maritime logistics.</li>
         <li>LCL (Less than Container Load) shipments where dedicated forwarding overhead is uneconomical.</li>
       </ul>
+
+      <h2>EXW vs. FOB vs. CIF Comparison</h2>
+      <div class="blog-table-wrap">
+        <table class="blog-comparison-table">
+          <thead>
+            <tr>
+              <th>Incoterm</th>
+              <th>Seller Responsibility</th>
+              <th>Buyer Responsibility</th>
+              <th>Best Suited For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>EXW (Aligarh)</td>
+              <td>Manufacture &amp; export packing at factory</td>
+              <td>Inland haulage, export customs, ocean freight</td>
+              <td>Buyers with an Indian consolidator</td>
+            </tr>
+            <tr>
+              <td>FOB (Mundra / Nhava Sheva)</td>
+              <td>Factory to Indian port, export customs &amp; loading</td>
+              <td>Ocean freight, marine insurance, destination import</td>
+              <td>Experienced importers with freight forwarders</td>
+            </tr>
+            <tr>
+              <td>CIF (Destination Port)</td>
+              <td>FOB duties + ocean freight + marine insurance</td>
+              <td>Destination port unloading &amp; import customs</td>
+              <td>Turnkey landed-port pricing comparisons</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
       <h2>Essential Export Documentation Provided by Arpit Impex</h2>
       <p>Regardless of the chosen Incoterm, smooth customs entry at your destination port requires precise documentation. Every Arpit Impex export consignment is accompanied by:</p>
