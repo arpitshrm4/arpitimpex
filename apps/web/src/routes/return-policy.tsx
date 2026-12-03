@@ -1,6 +1,6 @@
 import type { Route } from './+types/return-policy';
 import { seo, absoluteUrl, siteOriginFrom } from '@/lib/seo';
-import { companyInfo } from '@/data/catalogue';
+import { companyInfo, images } from '@/data/catalogue';
 
 export function meta({ matches, location }: Route.MetaArgs) {
   const origin = siteOriginFrom(matches);
@@ -12,6 +12,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
       title: 'Return & Refund Policy | Arpit Impex',
       description:
         'Official B2B Return and Refund Policy for Arpit Impex. Architectural door hardware manufacturing, made-to-order consignments, and commercial export terms.',
+      image: images.executiveOffice,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'MerchantReturnPolicy',

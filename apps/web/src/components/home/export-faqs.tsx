@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { faqs } from '@/data/catalogue';
 
 // Render the core export-intent FAQs (matching FAQPage JSON-LD on HomePage)
-export const HOME_EXPORT_FAQS = faqs.slice(1, 7);
+export const HOME_EXPORT_FAQS = faqs.slice(0, 6);
 
 export function ExportFaqs() {
   return (

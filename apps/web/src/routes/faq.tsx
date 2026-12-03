@@ -1,7 +1,7 @@
 import type { Route } from './+types/faq';
 import { Link } from 'react-router';
 import { ArrowRight, ChevronRight, MessageCircle } from 'lucide-react';
-import { faqs, companyInfo } from '@/data/catalogue';
+import { faqs, companyInfo, images } from '@/data/catalogue';
 import { seo, absoluteUrl, siteOriginFrom } from '@/lib/seo';
 import { EnquiryBanner } from '@/components/enquiry-banner';
 
@@ -28,6 +28,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
       title: 'Export Hardware FAQs: MOQ, Incoterms, Samples & QC | Arpit Impex',
       description:
         'Answers for overseas door hardware buyers: MOQs, lead times, EXW/FOB/CIF Incoterms, samples, OEM packaging, payment terms, and pre-dispatch QC from India.',
+      image: images.executiveOffice,
       jsonLd: [
         {
           '@context': 'https://schema.org',

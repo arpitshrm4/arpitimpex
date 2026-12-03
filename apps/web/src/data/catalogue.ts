@@ -646,7 +646,7 @@ export const steps = [
 export const faqs = [
   [
     'Which architectural hardware products can I source from Arpit Impex?',
-    'Our range covers four primary categories: door locks and rim locks (penta bolt and multi-lever locks), mortise lock bodies and latches (narrow section and standard mortise cases), profile cylinders (euro and mortise cylinders with numbered keys), and architectural door handles in various contemporary finishes.'
+    'Arpit Impex supplies seven architectural hardware categories: (1) Door Locks & Rim Locks, (2) Architectural Door Handles & Pulls, (3) Euro & Mortise Cylinder Locks, (4) Mortise Lock Bodies & Latches, (5) Heavy-Duty Hinges & Gate Hardware, (6) Cast Iron Ironmongery, Padbolts & Gate Latches, and (7) Structural Brackets, Clamps & Ancillary Hardware.'
   ],
   [
     'Which products are manufactured in-house and which are partner-sourced?',
