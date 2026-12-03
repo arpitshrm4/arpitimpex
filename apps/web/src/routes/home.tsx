@@ -59,6 +59,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
             postalCode: companyInfo.pincode,
             addressCountry: 'IN',
           },
+          // TODO: Add verified IndiaMART profile URL to sameAs when confirmed
           sameAs: [companyInfo.googleBusinessUrl],
           description:
             'Architectural door hardware supplier and manufacturer based in Aligarh, India, providing door locks, mortise lock bodies, cylinders, handles, and export coordination for bulk B2B orders.',

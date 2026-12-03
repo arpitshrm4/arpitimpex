@@ -26,6 +26,11 @@ const UNPUBLISHED_HOST_SUFFIXES = [
  * answer, it does not enforce it.
  */
 const AI_ANSWER_AGENTS = [
+	'Googlebot',
+	'Bingbot',
+	'GPTBot',
+	'ClaudeBot',
+	'Google-Extended',
 	'OAI-SearchBot',
 	'ChatGPT-User',
 	'Claude-SearchBot',
@@ -40,25 +45,7 @@ const AI_ANSWER_AGENTS = [
 	'Amzn-User',
 ];
 
-/**
- * Tokens whose meaning is permission to train generative models on the content.
- * `Google-Extended` and `Applebot-Extended` are not crawlers and never fetch
- * anything — they read robots.txt as a usage licence, so `Disallow: /` is the
- * only way to express `ai-train=no` to them. The rest are the crawlers that
- * collect training corpora. Most have an answer-engine counterpart above that
- * keeps the site citable in exchange; `Bytespider` is last because ByteDance
- * runs no answer engine to trade the access for.
- *
- * Blocking `Google-Extended` also gives up grounding in the Gemini app. Google
- * Search, and the AI Overviews built from its index, are unaffected, and
- * `Applebot-Extended` works the same way for Siri and Spotlight. `Googlebot`
- * and `Applebot` themselves keep their access through the wildcard group, which
- * is why neither is named above.
- */
 const AI_TRAINING_AGENTS = [
-	'GPTBot',
-	'ClaudeBot',
-	'Google-Extended',
 	'Applebot-Extended',
 	'meta-externalagent',
 	'Amazonbot',

@@ -130,6 +130,7 @@ export function meta({ loaderData, params, matches, location }: Route.MetaArgs) 
           name: product.name,
           image: [productImageUrl],
           description: cleanDesc,
+          material: product.material,
           sku: product.modelNumber,
           mpn: product.modelNumber,
           category: product.categoryName,
@@ -140,25 +141,13 @@ export function meta({ loaderData, params, matches, location }: Route.MetaArgs) 
           offers: {
             '@type': 'Offer',
             url: canonicalUrl,
-            priceCurrency: 'INR',
-            price: '450.00',
-            priceValidUntil: '2027-12-31',
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
+            description: 'B2B wholesale quotation on request',
             seller: {
               '@type': 'Organization',
               name: 'Arpit Impex',
             },
-            hasMerchantReturnPolicy: {
-              '@type': 'MerchantReturnPolicy',
-              applicableCountry: 'IN',
-              returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-            },
-          },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.8',
-            reviewCount: '24',
           },
         },
         {

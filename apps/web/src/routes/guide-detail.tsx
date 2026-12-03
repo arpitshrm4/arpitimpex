@@ -67,6 +67,7 @@ export function meta({ loaderData, params, matches, location }: Route.MetaArgs) 
           description: guide.metaDescription,
           url: canonicalUrl,
           datePublished: guide.publishedDate,
+          dateModified: guide.publishedDate,
           author: {
             '@type': 'Person',
             name: guide.author,
