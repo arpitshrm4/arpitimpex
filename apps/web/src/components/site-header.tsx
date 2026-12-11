@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { to: '/products', label: 'Products' },
   { to: '/about', label: 'About Us' },
   { to: '/process', label: 'Export Process' },
+  { to: '/ironmongery-exporter-india', label: 'Ironmongery' },
   { to: '/blog', label: 'Blog' },
   { to: '/brochure', label: 'Brochure' },
   { to: '/contact', label: 'Contact' },

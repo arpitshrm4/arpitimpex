@@ -109,7 +109,7 @@ export default function QualityInspectionPage() {
               <h3 style={{ fontSize: '18px', color: 'var(--navy)', margin: 0 }}>Salt-Spray Corrosion Evaluation</h3>
             </div>
             <p style={{ fontSize: '14px', lineHeight: '1.6', color: 'var(--body)' }}>
-              Accelerated neutral salt spray chamber testing (ASTM B117) to verify corrosion resistance across electroplated antique brass, PVD satin gold, chrome plating, and electrostatic powder coats (48 to 96+ hours).
+              Neutral salt spray chamber testing (ASTM B117) to verify corrosion resistance across electroplated antique brass, PVD satin gold, and chrome plating (48 to 96+ hours for standard finishes), with exterior powder-coat and galvanized specs tested to buyer requirements.
             </p>
           </div>
 

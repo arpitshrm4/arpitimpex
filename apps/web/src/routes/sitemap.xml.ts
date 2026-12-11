@@ -20,6 +20,7 @@ const STATIC_PATHS = [
 	'/brochure',
 	'/about',
 	'/process',
+	'/ironmongery-exporter-india',
 	'/faq',
 	'/contact',
 	'/return-policy',

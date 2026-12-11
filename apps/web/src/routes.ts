@@ -14,6 +14,7 @@ export default [
 	route('brochure', 'routes/brochure.tsx'),
 	route('about', 'routes/about.tsx'),
 	route('process', 'routes/process.tsx'),
+	route('ironmongery-exporter-india', 'routes/ironmongery-exporter-india.tsx'),
 	route('faq', 'routes/faq.tsx'),
 	route('contact', 'routes/contact.tsx'),
 	route('thank-you', 'routes/thank-you.tsx'),

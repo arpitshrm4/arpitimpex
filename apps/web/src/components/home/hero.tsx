@@ -32,8 +32,8 @@ export function Hero() {
           <span>01</span> ALIGARH HARDWARE & SOURCING SOLUTION
         </p>
         <h1>
-          Sourcing made simpler.<br />
-          <span className="hero-subheading">Door Hardware from India.</span>
+          Ironmongery &amp; Door Hardware Exporter from India<br />
+          <span className="hero-subheading">Sourcing made simpler.</span>
         </h1>
         <p className="hero-copy">
           From standard locks to custom export tooling, Arpit Impex streamlines every step: drawing reviews, high-tolerance stamping, master carton packaging, and container delivery from Aligarh, India.

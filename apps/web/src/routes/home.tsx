@@ -31,9 +31,9 @@ export function meta({ matches, location }: Route.MetaArgs) {
   return seo(
     { matches, location },
     {
-      title: 'Door Lock & Hardware Exporter from India | Arpit Impex',
+      title: 'Ironmongery & Door Hardware Exporter India | Arpit Impex',
       description:
-        'Door locks, mortise lock bodies, cylinders, handles, hinges and gate hardware for importers and distributors. Request a bulk quote.',
+        'Arpit Impex exports ironmongery, door locks, cylinders, handles, hinges and gate hardware from Aligarh, India. Request a bulk quote.',
       image: images.hero,
       jsonLd: [
         {

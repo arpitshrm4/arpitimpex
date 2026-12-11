@@ -2,6 +2,7 @@ import { Link, useLoaderData } from 'react-router';
 import type { Route } from './+types/category';
 import { products } from '@/data/catalogue';
 import { CATEGORIES_DATA } from '@/data/categories-data';
+import { BLOG_POSTS } from '@/data/blog-data';
 import { seo, absoluteUrl, siteOriginFrom } from '@/lib/seo';
 import { ProductGrid } from '@/components/product-grid';
 import { EnquiryBanner } from '@/components/enquiry-banner';
@@ -190,6 +191,63 @@ export default function CategoryPage() {
           </div>
         </section>
       )}
+
+      {/* Related Sourcing Guides */}
+      <section className="section" style={{ borderTop: '1px solid var(--line)' }}>
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">RELATED GUIDES</p>
+            <h2>Sourcing &amp; Technical Guides for {categoryData.shortName}</h2>
+          </div>
+          <Link to="/blog" className="text-link">
+            View All Sourcing Guides <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px' }}>
+          {(() => {
+            const targetPath = `/category/${categoryData.id}`;
+            const matched = BLOG_POSTS.filter((b) =>
+              b.relatedCategories?.some((rc) => rc.path === targetPath)
+            );
+            const fallback = BLOG_POSTS.filter(
+              (b) => !b.relatedCategories?.some((rc) => rc.path === targetPath)
+            );
+            return [...matched, ...fallback].slice(0, 3);
+          })().map((guide) => (
+            <Link
+              key={guide.slug}
+              to={`/blog/${guide.slug}`}
+              style={{
+                background: '#ffffff',
+                border: '1px solid var(--line)',
+                padding: '20px',
+                textDecoration: 'none',
+                color: 'inherit',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: '10px',
+              }}
+            >
+              <div>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--bronze)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  {guide.category}
+                </span>
+                <h3 style={{ fontSize: '17px', color: 'var(--navy)', margin: '8px 0', lineHeight: '1.4' }}>
+                  {guide.title}
+                </h3>
+                <p style={{ fontSize: '13.5px', lineHeight: '1.6', color: 'var(--quiet)', margin: 0 }}>
+                  {guide.summary}
+                </p>
+              </div>
+              <span className="link-inline" style={{ fontSize: '13px' }}>
+                Read Guide <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* Direct Category Bottom Banner */}
       <EnquiryBanner />
