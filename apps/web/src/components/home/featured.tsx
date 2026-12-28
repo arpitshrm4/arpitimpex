@@ -14,7 +14,8 @@ const FEATURED_SLUGS = [
   'solid-brass-architectural-barrel-tower-bolt',
 ];
 
-export function Featured() {
+export function Featured({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
+  const isFr = lang === 'fr';
   const featuredProducts = FEATURED_SLUGS
     .map((slug) => products.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -23,24 +24,29 @@ export function Featured() {
     <section className="featured-section">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">CURATED EXPORT HIGHLIGHTS</p>
-          <h2>Products we recommend first.</h2>
+          <p className="eyebrow">{isFr ? 'SÉLECTION EXPORT' : 'CURATED EXPORT HIGHLIGHTS'}</p>
+          <h2>{isFr ? 'Les produits que nous recommandons en priorité.' : 'Products we recommend first.'}</h2>
         </div>
         <div>
           <p className="section-heading-desc">
-            High-demand architectural locks, brass cylinders, handles, and forged gate ironmongery proven with overseas buyers and bulk distributors.
+            {isFr
+              ? 'Serrures architecturales, cylindres en laiton, poignées et pentures forgées plébiscités par nos importateurs et distributeurs.'
+              : 'High-demand architectural locks, brass cylinders, handles, and forged gate ironmongery proven with overseas buyers and bulk distributors.'}
           </p>
           <Link to="/products" className="link-inline">
-            Explore All {products.length} Products <ArrowUpRight size={15} />
+            {isFr ? `Explorer les ${products.length} produits` : `Explore All ${products.length} Products`} <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>
 
-      <ProductGrid items={featuredProducts} limit={8} firstCover={true} />
+      <ProductGrid items={featuredProducts} limit={8} firstCover={true} lang={lang} />
 
       <div className="featured-bottom-cta">
         <Link to="/products" className="button button-dark">
-          Browse Full Export Catalogue ({products.length} Items) <ArrowRight size={16} />
+          {isFr
+            ? `Parcourir le catalogue export (${products.length} réf.)`
+            : `Browse Full Export Catalogue (${products.length} Items)`}{' '}
+          <ArrowRight size={16} />
         </Link>
       </div>
     </section>

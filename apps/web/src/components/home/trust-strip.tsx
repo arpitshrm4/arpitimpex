@@ -29,11 +29,43 @@ const TRUST_ITEMS = [
   },
 ] as const;
 
-export function TrustStrip() {
+const FR_TRUST_ITEMS = [
+  {
+    icon: Factory,
+    label: 'Fondé en 2017 · Aligarh',
+    detail: 'Presses internes + partenaires locaux audités',
+    to: '/about',
+  },
+  {
+    icon: Award,
+    label: `GSTIN ${companyInfo.gstNumber}`,
+    detail: 'Fabricant et exportateur enregistré en Inde',
+    to: '/about',
+  },
+  {
+    icon: ShieldCheck,
+    label: 'Contrôle qualité avant envoi',
+    detail: 'Mécanismes, épaisseurs, finitions & brouillard salin',
+    to: '/quality-inspection',
+  },
+  {
+    icon: Ship,
+    label: 'EXW · FOB · CIF',
+    detail: 'Expédition maritime/aérienne & documents export',
+    to: '/process',
+  },
+] as const;
+
+export function TrustStrip({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
+  const isFr = lang === 'fr';
+  const items = isFr ? FR_TRUST_ITEMS : TRUST_ITEMS;
   return (
-    <section className="trust-strip" aria-label="Manufacturing and export credentials">
+    <section
+      className="trust-strip"
+      aria-label={isFr ? 'Références fabrication et export' : 'Manufacturing and export credentials'}
+    >
       <div className="trust-strip-grid">
-        {TRUST_ITEMS.map((item) => {
+        {items.map((item) => {
           const Icon = item.icon;
           return (
             <Link key={item.label} to={item.to} className="trust-strip-item">

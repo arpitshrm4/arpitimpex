@@ -7,12 +7,15 @@ export function ProductGrid({
   limit,
   items,
   firstCover = false,
+  lang = 'en',
 }: {
   category?: string;
   limit?: number;
   items?: ProductItem[];
   firstCover?: boolean;
+  lang?: 'en' | 'fr';
 }) {
+  const isFr = lang === 'fr';
   const base = items ?? products;
   const filtered = base.filter(
     (p) => category === 'all' || p.category === category
@@ -53,7 +56,9 @@ export function ProductGrid({
                   </h3>
                   <div className="product-card-footer">
                     <span className="product-view-spec">
-                      View Specifications <span className="sr-only">for {p.name}</span> <ArrowUpRight size={13} aria-hidden="true" />
+                      {isFr ? 'Voir la fiche' : 'View Specifications'}{' '}
+                      <span className="sr-only">{isFr ? p.name : `for ${p.name}`}</span>{' '}
+                      <ArrowUpRight size={13} aria-hidden="true" />
                     </span>
                   </div>
                 </div>
