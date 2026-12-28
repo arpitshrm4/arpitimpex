@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { trackConversion } from '@/lib/analytics';
 
@@ -16,6 +16,8 @@ const NAV_LINKS = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const isFrench = location.pathname === '/fr' || location.pathname.startsWith('/fr/');
 
   return (
     <header
@@ -58,12 +60,31 @@ export function SiteHeader() {
       </nav>
 
       <div className="header-actions">
+        <div className="lang-switcher" role="group" aria-label="Language switcher">
+          <Link
+            to="/"
+            className={`lang-switch-link ${!isFrench ? 'is-active' : ''}`}
+            hrefLang="en"
+            aria-current={!isFrench ? 'true' : undefined}
+          >
+            EN
+          </Link>
+          <span className="lang-switch-sep" aria-hidden="true">|</span>
+          <Link
+            to="/fr"
+            className={`lang-switch-link ${isFrench ? 'is-active' : ''}`}
+            hrefLang="fr"
+            aria-current={isFrench ? 'true' : undefined}
+          >
+            FR
+          </Link>
+        </div>
         <Link
           className="header-cta"
           to="/contact"
           onClick={() => trackConversion('quote_request_click', { source: 'header' })}
         >
-          Request Quote <ArrowUpRight size={15} />
+          {isFrench ? 'Devis B2B' : 'Request Quote'} <ArrowUpRight size={15} />
         </Link>
         <button
           type="button"

@@ -12,6 +12,7 @@ type SitemapEntry = {
 
 const STATIC_PATHS = [
 	'/',
+	'/fr',
 	'/products',
 	'/blog',
 	'/oem-private-label',

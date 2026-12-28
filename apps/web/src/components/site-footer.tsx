@@ -33,6 +33,7 @@ export function SiteFooter() {
           <Link to="/process">Export Process</Link>
           <Link to="/ironmongery-exporter-india">Ironmongery Exporter</Link>
           <Link to="/faq">Export FAQs</Link>
+          <Link to="/fr" hrefLang="fr">Version française (FR)</Link>
           <Link to="/about">About Us</Link>
           <Link to="/contact">Request a B2B Quote</Link>
         </div>

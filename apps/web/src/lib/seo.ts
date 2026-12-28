@@ -31,6 +31,8 @@ export type SeoInput = {
 	image?: string;
 	/** `article` for blog posts and news, `product` for product pages, `website` for everything else. */
 	type?: 'website' | 'article' | 'product';
+	/** Optional `hreflang` alternate links (paths relative to origin, e.g. `/`, `/fr`). */
+	alternates?: { hreflang: string; path: string }[];
 	/**
 	 * Keeps the page out of search results while still letting crawlers follow
 	 * its links. Not access control. Add `nofollow` as an extra descriptor when
@@ -76,6 +78,16 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 
 	if (origin) {
 		tags.push({ tagName: 'link', rel: 'canonical', href: canonical }, { property: 'og:url', content: canonical });
+		if (input.alternates?.length) {
+			for (const alt of input.alternates) {
+				tags.push({
+					tagName: 'link',
+					rel: 'alternate',
+					hrefLang: alt.hreflang,
+					href: absoluteUrl(origin, alt.path),
+				});
+			}
+		}
 	}
 
 	if (imageUrl) {

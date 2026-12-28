@@ -4693,3 +4693,38 @@ textarea,
     padding-bottom: 76px;
   }
 }
+
+/* Language Switcher (EN | FR) */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lang-switch-link {
+  color: var(--quiet);
+  text-decoration: none;
+  padding: 0 2px;
+}
+
+.lang-switch-link.is-active {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lang-switch-link:hover {
+  color: var(--bronze);
+}
+
+.lang-switch-sep {
+  color: var(--line);
+  user-select: none;
+}

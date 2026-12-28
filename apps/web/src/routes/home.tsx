@@ -35,6 +35,11 @@ export function meta({ matches, location }: Route.MetaArgs) {
       description:
         'Arpit Impex exports ironmongery, door locks, cylinders, handles, hinges and gate hardware from Aligarh, India. Request a bulk quote.',
       image: images.hero,
+      alternates: [
+        { hreflang: 'en', path: '/' },
+        { hreflang: 'fr', path: '/fr' },
+        { hreflang: 'x-default', path: '/' },
+      ],
       jsonLd: [
         {
           '@context': 'https://schema.org',
