@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ProductGrid } from '@/components/product-grid';
 import { products } from '@/data/catalogue';
+import { localizePath } from '@/lib/i18n';
 
 const FEATURED_SLUGS = [
   'j-lock-mild-steel-door-penta-bolt-lock-set',
@@ -33,7 +34,7 @@ export function Featured({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
               ? 'Serrures architecturales, cylindres en laiton, poignées et pentures forgées plébiscités par nos importateurs et distributeurs.'
               : 'High-demand architectural locks, brass cylinders, handles, and forged gate ironmongery proven with overseas buyers and bulk distributors.'}
           </p>
-          <Link to="/products" className="link-inline">
+          <Link to={localizePath('/products', lang)} className="link-inline">
             {isFr ? `Explorer les ${products.length} produits` : `Explore All ${products.length} Products`} <ArrowUpRight size={15} />
           </Link>
         </div>
@@ -42,7 +43,7 @@ export function Featured({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
       <ProductGrid items={featuredProducts} limit={8} firstCover={true} lang={lang} />
 
       <div className="featured-bottom-cta">
-        <Link to="/products" className="button button-dark">
+        <Link to={localizePath('/products', lang)} className="button button-dark">
           {isFr
             ? `Parcourir le catalogue export (${products.length} réf.)`
             : `Browse Full Export Catalogue (${products.length} Items)`}{' '}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ShieldCheck, Factory, Ship, Award } from 'lucide-react';
 import { companyInfo } from '@/data/catalogue';
+import { localizePath } from '@/lib/i18n';
 
 const TRUST_ITEMS = [
   {
@@ -68,7 +69,7 @@ export function TrustStrip({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
         {items.map((item) => {
           const Icon = item.icon;
           return (
-            <Link key={item.label} to={item.to} className="trust-strip-item">
+            <Link key={item.label} to={localizePath(item.to, lang)} className="trust-strip-item">
               <span className="trust-strip-icon" aria-hidden="true">
                 <Icon size={18} />
               </span>

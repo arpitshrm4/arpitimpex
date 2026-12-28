@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { trackConversion } from '@/lib/analytics';
+import { getLangFromPathname, localizePath, stripLangPrefix } from '@/lib/i18n';
 
-const NAV_LINKS = [
+const EN_NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/products', label: 'Products' },
   { to: '/about', label: 'About Us' },
@@ -14,10 +15,27 @@ const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ];
 
+const FR_NAV_LINKS = [
+  { to: '/fr', label: 'Accueil' },
+  { to: '/fr/products', label: 'Produits' },
+  { to: '/fr/about', label: 'À propos' },
+  { to: '/fr/process', label: 'Export' },
+  { to: '/fr/ironmongery-exporter-india', label: 'Quincaillerie' },
+  { to: '/fr/blog', label: 'Blog' },
+  { to: '/fr/brochure', label: 'Catalogue' },
+  { to: '/fr/contact', label: 'Contact' },
+];
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const isFrench = location.pathname === '/fr' || location.pathname.startsWith('/fr/');
+  const lang = getLangFromPathname(location.pathname);
+  const isFrench = lang === 'fr';
+  const navLinks = isFrench ? FR_NAV_LINKS : EN_NAV_LINKS;
+
+  const basePath = stripLangPrefix(location.pathname);
+  const enTarget = `${basePath}${location.search}`;
+  const frTarget = `${localizePath(basePath, 'fr')}${location.search}`;
 
   return (
     <header
@@ -27,7 +45,7 @@ export function SiteHeader() {
         background: '#ffffff',
       }}
     >
-      <Link className="brand" to="/">
+      <Link className="brand" to={isFrench ? '/fr' : '/'}>
         <img
           src="/images/logo.webp"
           alt="Arpit Impex Logo"
@@ -38,19 +56,19 @@ export function SiteHeader() {
         />
         <span className="brand-text">
           ARPIT IMPEX
-          <small>ALIGARH · SOURCING · EXPORTS</small>
+          <small>{isFrench ? 'ALIGARH · FABRICATION · EXPORT' : 'ALIGARH · SOURCING · EXPORTS'}</small>
         </span>
       </Link>
 
       <nav
         className={`site-nav ${open ? 'is-open' : ''}`}
-        aria-label="Main Navigation"
+        aria-label={isFrench ? 'Navigation principale' : 'Main Navigation'}
       >
-        {NAV_LINKS.map((link) => (
+        {navLinks.map((link) => (
           <NavLink
             key={link.to}
             to={link.to}
-            end={link.to === '/'}
+            end={link.to === '/' || link.to === '/fr'}
             className={({ isActive }) => (isActive ? 'active' : '')}
             onClick={() => setOpen(false)}
           >
@@ -60,9 +78,9 @@ export function SiteHeader() {
       </nav>
 
       <div className="header-actions">
-        <div className="lang-switcher" role="group" aria-label="Language switcher">
+        <div className="lang-switcher" role="group" aria-label={isFrench ? 'Changer de langue' : 'Language switcher'}>
           <Link
-            to="/"
+            to={enTarget}
             className={`lang-switch-link ${!isFrench ? 'is-active' : ''}`}
             hrefLang="en"
             aria-current={!isFrench ? 'true' : undefined}
@@ -71,7 +89,7 @@ export function SiteHeader() {
           </Link>
           <span className="lang-switch-sep" aria-hidden="true">|</span>
           <Link
-            to="/fr"
+            to={frTarget}
             className={`lang-switch-link ${isFrench ? 'is-active' : ''}`}
             hrefLang="fr"
             aria-current={isFrench ? 'true' : undefined}
@@ -81,15 +99,15 @@ export function SiteHeader() {
         </div>
         <Link
           className="header-cta"
-          to="/contact"
-          onClick={() => trackConversion('quote_request_click', { source: 'header' })}
+          to={localizePath('/contact', lang)}
+          onClick={() => trackConversion('quote_request_click', { source: isFrench ? 'fr_header' : 'header' })}
         >
           {isFrench ? 'Devis B2B' : 'Request Quote'} <ArrowUpRight size={15} />
         </Link>
         <button
           type="button"
           className="mobile-menu-toggle"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? (isFrench ? 'Fermer le menu' : 'Close menu') : (isFrench ? 'Ouvrir le menu' : 'Open menu')}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >

@@ -1,9 +1,13 @@
 import { Link } from 'react-router';
 import { ArrowRight, MessageCircle, Mail } from 'lucide-react';
 import { companyInfo } from '@/data/catalogue';
+import { getLangFromPathname, localizePath } from '@/lib/i18n';
+import { useLocation } from 'react-router';
 
-export function EnquiryBanner({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
-  const isFr = lang === 'fr';
+export function EnquiryBanner({ lang }: { lang?: 'en' | 'fr' }) {
+  const location = useLocation();
+  const resolvedLang = lang ?? getLangFromPathname(location.pathname);
+  const isFr = resolvedLang === 'fr';
   const waUrl = `https://wa.me/918285687940?text=${encodeURIComponent(
     isFr
       ? 'Bonjour Arpit Impex, j’ai un besoin de quincaillerie en gros et je souhaite discuter des spécifications et tarifs.'
@@ -28,7 +32,7 @@ export function EnquiryBanner({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
         </p>
 
         <div className="inquiry-cta-actions">
-          <Link to="/contact" className="button button-light">
+          <Link to={localizePath('/contact', resolvedLang)} className="button button-light">
             {isFr ? 'Demander un devis B2B' : 'Request Formal B2B Quote'} <ArrowRight size={16} />
           </Link>
           <a

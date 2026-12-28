@@ -1,12 +1,16 @@
 import { useRef, useState } from 'react';
-import { useSearchParams, Link, useNavigate } from 'react-router';
+import { useSearchParams, Link, useNavigate, useLocation } from 'react-router';
 import { products, categories, images, companyInfo } from '@/data/catalogue';
 import { trackConversion } from '@/lib/analytics';
+import { getLangFromPathname, localizePath } from '@/lib/i18n';
 import { Phone, MessageCircle, Mail, MapPin, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
 
 export function EnquiryForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const navigate = useNavigate();
+  const location = useLocation();
+  const lang = getLangFromPathname(location.pathname);
+  const isFr = lang === 'fr';
   const [params] = useSearchParams();
   const initialProduct = params.get('product') || '';
   const selected = products.find((p) => p.name === initialProduct || p.slug === initialProduct);
@@ -40,7 +44,11 @@ export function EnquiryForm() {
     if (!formData.consent) missing.push('Privacy Policy consent');
 
     if (missing.length > 0) {
-      setFormError(`Please complete the required fields: ${missing.join(', ')}.`);
+      setFormError(
+        isFr
+          ? `Veuillez renseigner les champs obligatoires : ${missing.join(', ')}.`
+          : `Please complete the required fields: ${missing.join(', ')}.`
+      );
       formRef.current?.reportValidity();
       return false;
     }
@@ -126,12 +134,14 @@ ${formData.details}`);
   };
 
   return (
-    <section className="section contact-section">
+      <section className="section contact-section">
       <div>
-        <p className="eyebrow">DIRECT SOURCING & EXPORT DESK</p>
-        <h1>Request a B2B Hardware Quotation</h1>
+        <p className="eyebrow">{isFr ? 'BUREAU SOURCING & EXPORT DIRECT' : 'DIRECT SOURCING & EXPORT DESK'}</p>
+        <h1>{isFr ? 'Demander un devis B2B de quincaillerie' : 'Request a B2B Hardware Quotation'}</h1>
         <p>
-          Tell us which products you need, the approximate quantity and your destination country. We will review the requirement and confirm the product details, availability, quotation and next steps.
+          {isFr
+            ? 'Indiquez les produits recherchés, la quantité approximative et votre pays de destination. Nous étudierons votre besoin et confirmerons les détails techniques, la disponibilité et le devis.'
+            : 'Tell us which products you need, the approximate quantity and your destination country. We will review the requirement and confirm the product details, availability, quotation and next steps.'}
         </p>
 
         <div className="contact-info-card">
@@ -326,7 +336,7 @@ ${formData.details}`);
             )}
             <div className="form-grid">
               <label>
-                <span>Full Name <span aria-hidden="true">*</span></span>
+                <span>{isFr ? 'Nom complet' : 'Full Name'} <span aria-hidden="true">*</span></span>
                 <input
                   required
                   aria-required="true"
@@ -334,11 +344,11 @@ ${formData.details}`);
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="e.g. Ramesh Kumar / John Smith"
+                  placeholder={isFr ? 'ex. Jean Dupont' : 'e.g. Ramesh Kumar / John Smith'}
                 />
               </label>
               <label>
-                <span>Business / Company Name <span aria-hidden="true">*</span></span>
+                <span>{isFr ? 'Nom de l’entreprise' : 'Business / Company Name'} <span aria-hidden="true">*</span></span>
                 <input
                   required
                   aria-required="true"
@@ -346,11 +356,11 @@ ${formData.details}`);
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  placeholder="e.g. Smith Hardware Ltd / Global Traders"
+                  placeholder={isFr ? 'ex. Dupont Quincaillerie SAS' : 'e.g. Smith Hardware Ltd / Global Traders'}
                 />
               </label>
               <label>
-                <span>Work Email <span aria-hidden="true">*</span></span>
+                <span>{isFr ? 'E-mail professionnel' : 'Work Email'} <span aria-hidden="true">*</span></span>
                 <input
                   required
                   aria-required="true"
@@ -363,7 +373,7 @@ ${formData.details}`);
                 />
               </label>
               <label>
-                <span>Country / Region <span aria-hidden="true">*</span></span>
+                <span>{isFr ? 'Pays / Région' : 'Country / Region'} <span aria-hidden="true">*</span></span>
                 <input
                   required
                   aria-required="true"
@@ -371,7 +381,7 @@ ${formData.details}`);
                   name="country"
                   value={formData.country}
                   onChange={handleChange}
-                  placeholder="e.g. United Arab Emirates, United Kingdom, USA, India"
+                  placeholder={isFr ? 'ex. France, Belgique, Canada, Maroc' : 'e.g. United Arab Emirates, United Kingdom, USA, India'}
                 />
               </label>
               <label>
@@ -536,18 +546,20 @@ ${formData.details}`);
 
             <div className="form-submit-actions">
               <button type="submit" className="button submit-whatsapp-btn">
-                <MessageCircle size={18} /> Continue via WhatsApp
+                <MessageCircle size={18} /> {isFr ? 'Continuer sur WhatsApp' : 'Continue via WhatsApp'}
               </button>
               <button
                 type="button"
                 className="button outline"
                 onClick={handleMailtoSubmit}
               >
-                <Mail size={16} /> Prepare Email Enquiry
+                <Mail size={16} /> {isFr ? 'Préparer la demande par e-mail' : 'Prepare Email Enquiry'}
               </button>
             </div>
             <small className="form-disclaimer">
-              Direct connection with Arpit Impex sales desk. Bulk commercial supply only. We review specifications and reply with quotation, confirmed MOQ, production timelines, and freight options.
+              {isFr
+                ? 'Connexion directe avec notre équipe commerciale d’Aligarh. Commandes B2B en gros uniquement. Nous répondons avec devis, MOQ, délais et options de fret.'
+                : 'Direct connection with Arpit Impex sales desk. Bulk commercial supply only. We review specifications and reply with quotation, confirmed MOQ, production timelines, and freight options.'}
             </small>
           </form>
         )}

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight, ShieldCheck, Cog, FileText } from 'lucide-react';
 import { images, products } from '@/data/catalogue';
 import { trackConversion } from '@/lib/analytics';
+import { localizePath } from '@/lib/i18n';
 
 export function Hero({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
   const isFr = lang === 'fr';
@@ -54,13 +55,13 @@ export function Hero({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
 
         <div className="actions">
           <Link
-            to="/contact"
+            to={localizePath('/contact', lang)}
             className="button button-light"
             onClick={() => trackConversion('quote_request_click', { source: isFr ? 'fr_hero' : 'hero' })}
           >
             {isFr ? 'Demander un devis B2B' : 'Request a B2B Quote'} <ArrowRight size={16} />
           </Link>
-          <Link to="/products" className="button button-outline-light">
+          <Link to={localizePath('/products', lang)} className="button button-outline-light">
             {isFr ? `Explorer ${products.length} produits` : `Explore ${products.length} Products`} <ArrowUpRight size={16} />
           </Link>
         </div>

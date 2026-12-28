@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { faqs } from '@/data/catalogue';
 import { FaqAccordion } from '@/components/faq-accordion';
+import { localizePath } from '@/lib/i18n';
 
 // Render the core export-intent FAQs (matching FAQPage JSON-LD on HomePage)
 export const HOME_EXPORT_FAQS = faqs.slice(0, 6);
@@ -56,11 +57,11 @@ export function ExportFaqs({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
               : 'Key commercial terms covering in-house vs. partner supply, MOQs, samples, private-label packaging, and export dispatch.'}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'center' }}>
-            <Link className="link-inline" to="/faq">
-              {isFr ? 'Voir toutes les FAQ (EN)' : 'View All Export FAQs'} <ArrowRight size={15} />
+            <Link className="link-inline" to={localizePath('/faq', lang)}>
+              {isFr ? 'Voir toutes les FAQ' : 'View All Export FAQs'} <ArrowRight size={15} />
             </Link>
-            <Link className="link-inline" to="/guides">
-              {isFr ? 'Guides de sourcing (EN)' : 'Read Full Sourcing Guides'} <ArrowRight size={15} />
+            <Link className="link-inline" to={localizePath('/guides', lang)}>
+              {isFr ? 'Guides de sourcing' : 'Read Full Sourcing Guides'} <ArrowRight size={15} />
             </Link>
           </div>
         </div>

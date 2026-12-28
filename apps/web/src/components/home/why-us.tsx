@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { images } from '@/data/catalogue';
+import { localizePath } from '@/lib/i18n';
 
 export function WhyUs({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
   const isFr = lang === 'fr';
@@ -99,16 +100,16 @@ export function WhyUs({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
         </div>
 
         <div style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center' }}>
-          <Link to="/about" className="button button-dark">
+          <Link to={localizePath('/about', lang)} className="button button-dark">
             {isFr ? 'Notre usine & capacités' : 'Our Manufacturing & Capabilities'} <ArrowRight size={16} />
           </Link>
-          <Link to="/oem-private-label" className="link-inline">
+          <Link to={localizePath('/oem-private-label', lang)} className="link-inline">
             {isFr ? 'OEM & marque privée' : 'OEM & Private Label'}
           </Link>
-          <Link to="/quality-inspection" className="link-inline">
+          <Link to={localizePath('/quality-inspection', lang)} className="link-inline">
             {isFr ? 'Inspection qualité (5 étapes)' : '5-Stage Quality Inspection'}
           </Link>
-          <Link to="/blog" className="link-inline">
+          <Link to={localizePath('/blog', lang)} className="link-inline">
             {isFr ? 'Blog sourcing' : 'Sourcing Blog'}
           </Link>
         </div>

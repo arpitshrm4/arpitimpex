@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { products, type ProductItem } from '@/data/catalogue';
+import { FR_CATEGORY_SHORT_NAMES, localizePath } from '@/lib/i18n';
 
 export function ProductGrid({
   category = 'all',
@@ -32,7 +33,7 @@ export function ProductGrid({
             return (
               <Link
                 key={p.slug}
-                to={`/products/${p.slug}`}
+                to={localizePath(`/products/${p.slug}`, lang)}
                 className={`product-card ${isFirst ? 'product-card-first' : ''}`}
               >
                 <div className={`product-image-container ${isFirst ? 'image-cover' : ''}`}>
@@ -48,7 +49,9 @@ export function ProductGrid({
                 </div>
                 <div className="product-text">
                   <div className="product-meta-header">
-                    <span className="product-category-tag">{p.categoryName || 'Hardware'}</span>
+                    <span className="product-category-tag">
+                      {isFr ? (FR_CATEGORY_SHORT_NAMES[p.category] ?? p.categoryName ?? 'Quincaillerie') : (p.categoryName || 'Hardware')}
+                    </span>
                     <span className="product-model-code">{p.modelNumber}</span>
                   </div>
                   <h3 className="product-title">

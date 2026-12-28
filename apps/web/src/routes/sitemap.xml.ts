@@ -13,6 +13,12 @@ type SitemapEntry = {
 const STATIC_PATHS = [
 	'/',
 	'/fr',
+	'/fr/products',
+	'/fr/about',
+	'/fr/process',
+	'/fr/ironmongery-exporter-india',
+	'/fr/faq',
+	'/fr/contact',
 	'/products',
 	'/blog',
 	'/oem-private-label',

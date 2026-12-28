@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { categories, products } from '@/data/catalogue';
+import { localizePath } from '@/lib/i18n';
 
 const FR_CATEGORY_COPY: Record<string, { name: string; description: string }> = {
   'door-locks': {
@@ -50,7 +51,7 @@ export function Categories({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
               ? 'Découvrez 7 catégories spécialisées fabriquées et exportées depuis Aligarh, Inde — des serrures de sécurité aux pentures robustes de portail.'
               : 'Explore 7 specialized manufacturing and sourcing categories from Aligarh, India — from high-security rim deadbolts to outdoor heavy-duty gate ironmongery.'}
           </p>
-          <Link className="link-inline" to="/products">
+          <Link className="link-inline" to={localizePath('/products', lang)}>
             {isFr
               ? `Voir les ${products.length} produits du catalogue`
               : `View All ${products.length} Products in Catalogue`}{' '}
@@ -71,7 +72,7 @@ export function Categories({ lang = 'en' }: { lang?: 'en' | 'fr' }) {
           return (
             <article key={c.id} className="category-card">
               <Link
-                to={`/category/${c.id}`}
+                to={localizePath(`/category/${c.id}`, lang)}
                 className="category-card-link"
               >
                 <img
